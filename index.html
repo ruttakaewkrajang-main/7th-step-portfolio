@@ -146,7 +146,7 @@
                 ↓ -0.17% (-฿31.90) วันนี้
               </span>
             </div>
-            <p id="liveMetaText" class="text-xs text-slate-400 dark:text-slate-400 mt-2">อัตราแลกเปลี่ยน 1 USD = 33.97 THB • ณ วันที่ 1 ธันวาคม 2569</p>
+            <p id="liveMetaText" class="text-xs text-slate-400 dark:text-slate-400 mt-2">อัตราแลกเปลี่ยน 1 USD = 33.97 THB • ณ วันที่ 2 ธันวาคม 2569</p>
           </div>
 
           <!-- Right Side Controls: Currency Switcher above Timeframe Selector -->
@@ -339,7 +339,7 @@
         </div>
       </div>
 
-      <!-- ==================== DIVIDEND SUMMARY & TRACKER DASHBOARD (GOOGLE SHEETS SYNCED) ==================== -->
+      <!-- ==================== DIVIDEND SUMMARY & TRACKER DASHBOARD ==================== -->
       <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
         <!-- Header & Year Filter Pills -->
         <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -347,7 +347,6 @@
             <div class="flex flex-wrap items-center gap-2">
               <h3 class="text-base sm:text-lg font-bold text-navy-900 dark:text-white">สรุปยอดเงินปันผล & การจ่ายปันผลรายหุ้น (Dividend Summary)</h3>
               <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-navy-900/5 dark:bg-white/10 text-navy-900 dark:text-bronze-400">หุ้นสหรัฐฯ</span>
-              <span id="divSyncBadge" class="px-2 py-0.5 text-[11px] font-medium rounded-md bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">● กำลังซิงก์ Google Sheets...</span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ติดตามยอดเงินปันผลรายปี รายเดือน รายวัน แยกตามสถานะ (ได้รับแล้ว, ประกาศแล้ว, คาดการณ์)</p>
           </div>
@@ -397,18 +396,18 @@
                 </div>
               </div>
 
-              <!-- Status Legend (เขียว = ได้รับแล้ว, ม่วง = ประกาศแล้ว, ฟ้าอ่อน = คาดการณ์) -->
+              <!-- Status Legend (เขียว = ได้รับแล้ว, น้ำเงินเข้ม = ประกาศแล้ว, เทาอ่อน = คาดการณ์) -->
               <div class="pt-3 border-t border-slate-200/80 dark:border-slate-700 flex flex-wrap gap-3 text-[11px] font-medium">
                 <span class="inline-flex items-center space-x-1.5 text-slate-600 dark:text-slate-300">
                   <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
                   <span>ได้รับแล้ว</span>
                 </span>
                 <span class="inline-flex items-center space-x-1.5 text-slate-600 dark:text-slate-300">
-                  <span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-navy-900 dark:bg-navy-700 border border-slate-300 dark:border-slate-500"></span>
                   <span>ประกาศแล้ว</span>
                 </span>
                 <span class="inline-flex items-center space-x-1.5 text-slate-600 dark:text-slate-300">
-                  <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-400"></span>
                   <span>คาดการณ์</span>
                 </span>
               </div>
@@ -472,7 +471,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <p class="leading-relaxed">
-                  วันที่จ่ายและจำนวนเงินปันผลที่แสดงเป็นเพียงการคาดการณ์โดยอ้างอิงจากข้อมูลย้อนหลัง 1 ปี และซิงก์จากฐานข้อมูล Google Sheets ของโครงการฯ ทั้งนี้อาจมีการเปลี่ยนแปลงตามผลประกอบการและประกาศอย่างเป็นทางการของบริษัท
+                  วันที่จ่ายและจำนวนเงินปันผลที่แสดงเป็นเพียงการคาดการณ์โดยอ้างอิงจากข้อมูลย้อนหลัง 1 ปี และซิงก์จากฐานข้อมูล ของโครงการฯ ทั้งนี้อาจมีการเปลี่ยนแปลงตามผลประกอบการและประกาศอย่างเป็นทางการของบริษัท
                 </p>
               </div>
             </div>
@@ -756,7 +755,7 @@
     };
 
     const DOUGHNUT_COLORS = ['#0B192C', '#B8B2A6', '#1E3A5F', '#64748B', '#94A3B8', '#334155'];
-    const DIVIDEND_DOUGHNUT_COLORS = ['#8B5CF6', '#38BDF8', '#10B981', '#0B192C', '#B8B2A6', '#64748B'];
+    const DIVIDEND_DOUGHNUT_COLORS = ['#0B192C', '#B8B2A6', '#10B981', '#1E3A5F', '#CBD5E1', '#64748B'];
 
     let portfolioState = {
       fxRate: 33.97,
@@ -802,12 +801,12 @@
       }
     };
 
-    // ข้อมูลเงินปันผลสำรอง (ตรงตามคอลัมน์ใน Google Sheets ของโครงการ)
+    // ข้อมูลเงินปันผลสำรอง
     let dividendRecords = [
-      { symbol: 'CHA', name: 'Chagee Holdings Ltd', amountUSD: 67.96, trailingYieldPct: 25.75, status: 'ประกาศแล้ว', dateStr: '18 ธ.ค. 2569', yearBE: '2569', monthIdx: 11, timestamp: new Date(2026, 11, 18).getTime() },
+      { symbol: 'CHA', name: 'Chagee Holdings Ltd', amountUSD: 67.96, trailingYieldPct: 25.75, status: 'ประกาศแล้ว', dateStr: '4 ธ.ค. 2569', yearBE: '2569', monthIdx: 11, timestamp: new Date(2026, 11, 4).getTime() },
       { symbol: 'GOOG', name: 'Alphabet Inc.', amountUSD: 0.08, trailingYieldPct: 0.30, status: 'ประกาศแล้ว', dateStr: '14 ธ.ค. 2569', yearBE: '2569', monthIdx: 11, timestamp: new Date(2026, 11, 14).getTime() },
       { symbol: 'CHA', name: 'Chagee Holdings Ltd', amountUSD: 67.96, trailingYieldPct: 25.75, status: 'คาดการณ์', dateStr: '10 ธ.ค. 2570', yearBE: '2570', monthIdx: 11, timestamp: new Date(2027, 11, 10).getTime() },
-      { symbol: 'GOOG', name: 'Alphabet Inc.', amountUSD: 0.08, trailingYieldPct: 0.30, status: 'คาดการณ์', dateStr: '9 มี.ค. 2570', yearBE: '2570', monthIdx: 2, timestamp: new Date(2027, 2, 9).getTime() },
+      { symbol: 'GOOG', name: 'Alphabet Inc.', amountUSD: 0.08, trailingYieldPct: 0.30, status: 'คาดการณ์', dateStr: '16 มี.ค. 2570', yearBE: '2570', monthIdx: 2, timestamp: new Date(2027, 2, 16).getTime() },
       { symbol: 'GOOG', name: 'Alphabet Inc.', amountUSD: 0.07, trailingYieldPct: 0.28, status: 'ได้รับแล้ว', dateStr: '15 ธ.ค. 2568', yearBE: '2568', monthIdx: 11, timestamp: new Date(2025, 11, 15).getTime() }
     ];
 
@@ -967,7 +966,7 @@
       }
     }
 
-    // Helper: แปลงวันที่จาก Google Sheets (รองรับทั้ง ค.ศ. และ พ.ศ. เช่น 2569-12-18)
+    // Helper: แปลงวันที่จาก Google Sheets (รองรับทั้ง ค.ศ. และ พ.ศ. เช่น 2569-12-04)
     function parseSheetDateInfo(rawDate) {
       if (!rawDate) return { dateStr: '-', yearBE: '2569', monthIdx: 0, timestamp: 0 };
       const str = String(rawDate).trim();
@@ -1033,9 +1032,8 @@
       };
     }
 
-    // Step 1.5: Sync Dividend Schedule & Summary from Published Google Sheets CSV (ครบทั้ง 8 คอลัมน์)
+    // Step 1.5: Sync Dividend Schedule & Summary from Published Database CSV (ครบทั้ง 8 คอลัมน์)
     async function syncGoogleSheetsDividends() {
-      const badge = document.getElementById('divSyncBadge');
       try {
         const url = DIVIDEND_SHEETS_CSV_URL + '&t=' + Date.now();
         const res = await fetch(url);
@@ -1100,18 +1098,9 @@
           if (parsedRecords.length > 0) {
             dividendRecords = parsedRecords;
           }
-
-          if (badge) {
-            badge.className = 'px-2 py-0.5 text-[11px] font-medium rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
-            badge.textContent = '● Synced with Google Sheets';
-          }
         }
       } catch (err) {
-        console.warn('Dividend Sheets sync warning:', err);
-        if (badge) {
-          badge.className = 'px-2 py-0.5 text-[11px] font-medium rounded-md bg-bronze-500/20 text-navy-900 dark:text-bronze-400 border border-bronze-500/40';
-          badge.textContent = '● แสดงข้อมูลสำรอง (รอการเชื่อมต่อ Sheets)';
-        }
+        console.warn('Dividend sync warning:', err);
       } finally {
         renderDividendDashboard();
       }
@@ -1156,7 +1145,7 @@
       } catch (err) {
         console.warn('Finnhub fetch error:', err);
         if (statusDot) statusDot.className = 'w-2 h-2 rounded-full bg-bronze-500';
-        if (statusText) statusText.textContent = 'แสดงราคาจาก Google Sheets (กำลังรอเชื่อมต่อ Finnhub)';
+        if (statusText) statusText.textContent = 'แสดงราคาจากฐานข้อมูล (กำลังรอเชื่อมต่อ Finnhub)';
         document.getElementById('liveMetaText').textContent = `อัตราแลกเปลี่ยน 1 USD = ${portfolioState.fxRate.toFixed(2)} THB • ณ วันที่ ${getThaiBuddhistDate()}`;
       } finally {
         if (syncIcon) syncIcon.classList.remove('animate-spin');
@@ -1302,13 +1291,14 @@
       const stockList = Object.values(stockMap).sort((a, b) => b.totalUSD - a.totalUSD);
       renderDividendDoughnutChart(stockList);
 
+      const isDark = currentTheme === 'dark';
       const breakdownEl = document.getElementById('dividendStockBreakdownList');
       if (stockList.length === 0) {
         breakdownEl.innerHTML = `<div class="py-4 text-center text-slate-400">ไม่มีข้อมูลเงินปันผลในช่วงเวลาที่เลือก</div>`;
       } else {
         breakdownEl.innerHTML = stockList.map((st, idx) => {
           const sharePct = totalUSD > 0 ? (st.totalUSD / totalUSD) * 100 : 0;
-          const colorHex = DIVIDEND_DOUGHNUT_COLORS[idx % DIVIDEND_DOUGHNUT_COLORS.length];
+          const colorHex = (isDark && idx === 0) ? '#3B82F6' : DIVIDEND_DOUGHNUT_COLORS[idx % DIVIDEND_DOUGHNUT_COLORS.length];
 
           return `
             <div class="py-2.5 flex items-center justify-between">
@@ -1329,7 +1319,7 @@
         }).join('');
       }
 
-      // เติมตารางกำหนดการจ่ายปันผลและสถานะ (เขียว = ได้รับแล้ว, ม่วง = ประกาศแล้ว, ฟ้าอ่อน = คาดการณ์)
+      // เติมตารางกำหนดการจ่ายปันผลและสถานะ (เขียว = ได้รับแล้ว, น้ำเงินเข้ม = ประกาศแล้ว, เทาอ่อน = คาดการณ์)
       document.getElementById('divRecordCount').textContent = `${filtered.length} รายการ`;
       const tbody = document.getElementById('dividendScheduleTableBody');
       if (filtered.length === 0) {
@@ -1337,14 +1327,14 @@
       } else {
         const sortedRecords = [...filtered].sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
         tbody.innerHTML = sortedRecords.map((rec, idx) => {
-          // ค่าเริ่มต้น: คาดการณ์ = สีฟ้าอ่อน (Sky Blue)
-          let badgeStyle = 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-800';
+          // ค่าเริ่มต้น: คาดการณ์ = สีเทาอ่อน
+          let badgeStyle = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
           if (rec.status === 'ได้รับแล้ว') {
-            // ได้รับแล้ว = สีเขียว (Emerald)
+            // ได้รับแล้ว = สีเขียว
             badgeStyle = 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
           } else if (rec.status === 'ประกาศแล้ว') {
-            // ประกาศแล้ว = สีม่วง (Violet)
-            badgeStyle = 'bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-800';
+            // ประกาศแล้ว = สีน้ำเงินเข้ม (Navy Blue)
+            badgeStyle = 'bg-navy-900 dark:bg-navy-700 text-white border-navy-900 dark:border-navy-600';
           }
 
           return `
@@ -1399,13 +1389,13 @@
             {
               label: 'ประกาศแล้ว',
               data: hideDividends ? new Array(12).fill(0) : declaredData,
-              backgroundColor: '#8B5CF6', // สีม่วง
+              backgroundColor: isDark ? '#1E3A5F' : '#0B192C', // สีน้ำเงินเข้ม (Navy Blue)
               borderRadius: 4
             },
             {
               label: 'คาดการณ์',
               data: hideDividends ? new Array(12).fill(0) : estimatedData,
-              backgroundColor: '#38BDF8', // สีฟ้าอ่อน
+              backgroundColor: isDark ? '#64748B' : '#CBD5E1', // สีเทาอ่อน
               borderRadius: 4
             }
           ]
@@ -1461,7 +1451,7 @@
           datasets: [{
             data: hasData ? stockList.map(s => s.totalUSD) : [1],
             backgroundColor: hasData
-              ? stockList.map((_, idx) => DIVIDEND_DOUGHNUT_COLORS[idx % DIVIDEND_DOUGHNUT_COLORS.length])
+              ? stockList.map((_, idx) => (isDark && idx === 0 ? '#3B82F6' : DIVIDEND_DOUGHNUT_COLORS[idx % DIVIDEND_DOUGHNUT_COLORS.length]))
               : [isDark ? '#1E293B' : '#E2E8F0'],
             borderWidth: 2,
             borderColor: isDark ? '#0B192C' : '#FFFFFF'
@@ -1847,7 +1837,7 @@
         syncFinnhubRealTimePrices(false);
       }, 15000);
 
-      // ซิงก์โครงสร้างพอร์ต อัตราแลกเปลี่ยน และข้อมูลปันผลจาก Google Sheets ทุกๆ 5 นาที
+      // ซิงก์โครงสร้างพอร์ต อัตราแลกเปลี่ยน และข้อมูลปันผลทุกๆ 5 นาที
       setInterval(() => {
         syncGoogleSheetsStructure();
         syncGoogleSheetsDividends();
