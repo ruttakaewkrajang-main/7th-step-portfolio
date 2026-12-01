@@ -58,11 +58,11 @@
       color: #F8FAFC;
       border-bottom: 2px solid #C9C3B8;
     }
-    .range-btn.active {
+    .range-btn.active, .div-year-btn.active {
       background-color: #0B192C;
       color: #FFFFFF;
     }
-    html.dark .range-btn.active {
+    html.dark .range-btn.active, html.dark .div-year-btn.active {
       background-color: #C9C3B8;
       color: #0B192C;
     }
@@ -99,7 +99,7 @@
 
         <!-- 3. Right Controls: Sync Button + Dark/Light Mode Switcher -->
         <div class="flex items-center space-x-2">
-          <button onclick="syncAllData(true)" title="อัปเดตราคาเรียลไทม์ทันที" class="p-2 text-slate-500 dark:text-slate-300 hover:text-navy-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-navy-800 rounded-lg border border-slate-200 dark:border-slate-700 transition">
+          <button onclick="syncAllData(true)" title="อัปเดตข้อมูลทั้งหมดทันที" class="p-2 text-slate-500 dark:text-slate-300 hover:text-navy-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-navy-800 rounded-lg border border-slate-200 dark:border-slate-700 transition">
             <svg id="syncIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
@@ -132,7 +132,6 @@
       <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 transition-colors">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <!-- 4. Project Portfolio Header Title -->
             <div class="text-lg sm:text-xl font-black text-navy-900 dark:text-bronze-400 tracking-wide mb-2">
               ก้าวที่เจ็ด - GAO T CHETD - PORTFOLIO
             </div>
@@ -142,17 +141,15 @@
             </div>
             <h2 class="text-sm font-medium text-slate-500 dark:text-slate-400">มูลค่าพอร์ตการลงทุนรวม (Total Portfolio Value)</h2>
             <div class="flex flex-wrap items-baseline gap-3 mt-1">
-              <span id="heroTotalValue" class="text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white tracking-tight transition-colors duration-300">฿18,767.01</span>
-              <!-- 5. Enlarged Daily Change Badge (+30%) -->
+              <span id="heroTotalValue" class="text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white tracking-tight transition-colors duration-300">฿18,801.87</span>
               <span id="heroTodayBadge" class="inline-flex items-center px-3 py-1 rounded-lg text-[15.6px] sm:text-base font-bold bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400">
-                ↓ -1.48% (-฿281.77) วันนี้
+                ↓ -0.17% (-฿31.90) วันนี้
               </span>
             </div>
-            <!-- 6. Updated FX & Thai Buddhist Era Date Line -->
-            <p id="liveMetaText" class="text-xs text-slate-400 dark:text-slate-400 mt-2">อัตราแลกเปลี่ยน 1 USD = 33.91 THB • ณ วันที่ 27 พฤศจิกายน 2569</p>
+            <p id="liveMetaText" class="text-xs text-slate-400 dark:text-slate-400 mt-2">อัตราแลกเปลี่ยน 1 USD = 33.97 THB • ณ วันที่ 1 ธันวาคม 2569</p>
           </div>
 
-          <!-- 3. Right Side Controls: Currency Switcher above Timeframe Selector -->
+          <!-- Right Side Controls: Currency Switcher above Timeframe Selector -->
           <div class="flex flex-col items-start lg:items-end gap-2.5 self-start lg:self-end">
             <div class="flex items-center bg-slate-100 dark:bg-navy-800 p-1 rounded-lg border border-slate-200 dark:border-slate-700">
               <button onclick="setCurrency('THB')" id="btn-thb" class="px-3 py-1 text-xs font-semibold rounded-md bg-navy-900 text-white shadow-sm transition">THB ฿</button>
@@ -179,15 +176,15 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200/70 dark:border-slate-700/70">
             <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">เงินต้นลงทุนรวม (Cost Basis)</p>
-            <p id="cardCostBasis" class="text-lg font-bold text-navy-900 dark:text-white mt-1">฿19,033.00</p>
+            <p id="cardCostBasis" class="text-lg font-bold text-navy-900 dark:text-white mt-1">฿19,077.90</p>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200/70 dark:border-slate-700/70">
             <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">กำไร/ขาดทุนสุทธิ (Total P&L)</p>
-            <p id="cardTotalPL" class="text-lg font-bold text-rose-600 dark:text-rose-400 mt-1">-฿265.99 (-1.40%)</p>
+            <p id="cardTotalPL" class="text-lg font-bold text-rose-600 dark:text-rose-400 mt-1">-฿276.03 (-1.45%)</p>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200/70 dark:border-slate-700/70">
             <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">การเปลี่ยนแปลงวันนี้ (Today)</p>
-            <p id="cardTodayPL" class="text-lg font-bold text-rose-600 dark:text-rose-400 mt-1">-฿281.77 (-1.48%)</p>
+            <p id="cardTodayPL" class="text-lg font-bold text-rose-600 dark:text-rose-400 mt-1">-฿31.90 (-0.17%)</p>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200/70 dark:border-slate-700/70">
             <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">จำนวนหลักทรัพย์ (Assets)</p>
@@ -201,7 +198,6 @@
         <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 class="text-base font-bold text-navy-900 dark:text-white">ทรัพย์สินที่ถือครองปัจจุบัน (Current Holdings)</h3>
-            <!-- 8. Updated Subtitle Text -->
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">รายการหลักทรัพย์และสัดส่วนการถือครองจริงในพอร์ต (Real-Time by Finnhub)</p>
           </div>
           <span class="text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-3 py-1 rounded-full self-start sm:self-auto">● Real-Time Quotes</span>
@@ -212,7 +208,6 @@
               <tr class="bg-slate-50/80 dark:bg-navy-800/80 border-b border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-500 dark:text-slate-300 uppercase">
                 <th class="py-3.5 px-6">สัญลักษณ์</th>
                 <th class="py-3.5 px-4 text-right">ราคาล่าสุด (USD)</th>
-                <!-- 7. Added Average Cost (USD) Column -->
                 <th class="py-3.5 px-4 text-right">ราคาทุนเฉลี่ย (USD)</th>
                 <th class="py-3.5 px-4 text-right">จำนวนหุ้น</th>
                 <th class="py-3.5 px-4 text-right">เปลี่ยนแปลงรายวัน</th>
@@ -276,19 +271,19 @@
         </div>
 
         <!-- Special Motto Card (Home) -->
-        <div class="bg-white rounded-2xl border-2 border-bronze-500 shadow-sm px-6 py-8 sm:px-10 sm:py-9 relative overflow-hidden">
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border-2 border-bronze-500 shadow-sm px-6 py-8 sm:px-10 sm:py-9 relative overflow-hidden transition-colors">
           <div class="max-w-4xl mx-auto text-center space-y-2.5">
-            <blockquote class="text-lg sm:text-xl font-bold text-navy-900 leading-relaxed">
+            <blockquote class="text-lg sm:text-xl font-bold text-navy-900 dark:text-white leading-relaxed">
               “เพราะเราเชื่อว่าก้าวแรกนั้นสำคัญ ทันทีที่ตัดสินใจลงมือทำ... นั่นคือจุดเริ่มต้นของการเดินทาง”
             </blockquote>
-            <p class="text-xs sm:text-sm font-medium text-navy-900/80 italic">
+            <p class="text-xs sm:text-sm font-medium text-navy-900/80 dark:text-bronze-400 italic">
               "We believe the first step is everything—the moment you take action, your journey has begun."
             </p>
           </div>
           <div class="mt-6 pt-3 border-t border-bronze-500/30 flex justify-end">
             <div class="text-right">
-              <div class="text-sm font-bold text-navy-900">Aniruth Kaewkrajang</div>
-              <div class="text-xs font-medium text-navy-900/75">Founder, Gao T Chetd Project, Investor</div>
+              <div class="text-sm font-bold text-navy-900 dark:text-white">Aniruth Kaewkrajang</div>
+              <div class="text-xs font-medium text-navy-900/75 dark:text-slate-400">Founder, Gao T Chetd Project, Investor</div>
             </div>
           </div>
         </div>
@@ -344,20 +339,161 @@
         </div>
       </div>
 
+      <!-- ==================== DIVIDEND SUMMARY & TRACKER DASHBOARD (GOOGLE SHEETS SYNCED) ==================== -->
+      <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
+        <!-- Header & Year Filter Pills -->
+        <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-base sm:text-lg font-bold text-navy-900 dark:text-white">สรุปยอดเงินปันผล & การจ่ายปันผลรายหุ้น (Dividend Summary)</h3>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-navy-900/5 dark:bg-white/10 text-navy-900 dark:text-bronze-400">หุ้นสหรัฐฯ</span>
+              <span id="divSyncBadge" class="px-2 py-0.5 text-[11px] font-medium rounded-md bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">● กำลังซิงก์ Google Sheets...</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ติดตามยอดเงินปันผลรายปี รายเดือน รายวัน แยกตามสถานะ (ได้รับแล้ว, ประกาศแล้ว, คาดการณ์)</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Year Selector Buttons -->
+            <div class="flex items-center bg-slate-100 dark:bg-navy-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+              <button onclick="setDividendYear('2570', this)" class="div-year-btn px-3 py-1.5 font-semibold rounded-lg text-slate-600 dark:text-slate-300 transition">2570</button>
+              <button onclick="setDividendYear('NEXT_1Y', this)" class="div-year-btn px-3 py-1.5 font-semibold rounded-lg text-slate-600 dark:text-slate-300 transition">1 ปีข้างหน้า</button>
+              <button onclick="setDividendYear('2569', this)" class="div-year-btn active px-3 py-1.5 font-semibold rounded-lg transition">2569</button>
+              <button onclick="setDividendYear('2568', this)" class="div-year-btn px-3 py-1.5 font-semibold rounded-lg text-slate-600 dark:text-slate-300 transition">2568</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 space-y-8">
+          <!-- Top Row: Annual/Monthly/Daily Summary + Monthly Stacked Bar Chart -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Left: Annual / Monthly / Daily Breakdown -->
+            <div class="lg:col-span-4 p-5 rounded-2xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between space-y-5">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 border-b border-dashed border-slate-400 pb-0.5">เงินปันผลต่อปี (<span id="divYearLabel">2569</span>)</span>
+                  <button onclick="toggleHideDividends()" title="ซ่อน/แสดงยอดเงินปันผล" class="text-slate-400 hover:text-navy-900 dark:hover:text-white transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                  </button>
+                </div>
+                <div id="divAnnualUSD" class="text-3xl font-black text-navy-900 dark:text-white tracking-tight mt-2">$0.00 USD</div>
+                <div id="divAnnualTHB" class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">≈ ฿0.00 THB</div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-200/80 dark:border-slate-700">
+                <div>
+                  <div class="flex items-baseline space-x-1">
+                    <span id="divMonthlyUSD" class="text-lg font-bold text-navy-900 dark:text-white">$0.00</span>
+                  </div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">ต่อเดือน (<span id="divMonthlyTHB">≈ ฿0.00</span>)</div>
+                </div>
+                <div>
+                  <div class="flex items-baseline space-x-1">
+                    <span id="divDailyUSD" class="text-lg font-bold text-navy-900 dark:text-white">$0.00</span>
+                  </div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">ต่อวัน (<span id="divDailyTHB">≈ ฿0.00</span>)</div>
+                </div>
+              </div>
+
+              <!-- Status Legend (เขียว = ได้รับแล้ว, ม่วง = ประกาศแล้ว, ฟ้าอ่อน = คาดการณ์) -->
+              <div class="pt-3 border-t border-slate-200/80 dark:border-slate-700 flex flex-wrap gap-3 text-[11px] font-medium">
+                <span class="inline-flex items-center space-x-1.5 text-slate-600 dark:text-slate-300">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                  <span>ได้รับแล้ว</span>
+                </span>
+                <span class="inline-flex items-center space-x-1.5 text-slate-600 dark:text-slate-300">
+                  <span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
+                  <span>ประกาศแล้ว</span>
+                </span>
+                <span class="inline-flex items-center space-x-1.5 text-slate-600 dark:text-slate-300">
+                  <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                  <span>คาดการณ์</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Right: Monthly Dividend Bar Chart (ม.ค. - ธ.ค.) -->
+            <div class="lg:col-span-8 p-5 rounded-2xl bg-slate-50/50 dark:bg-navy-800/40 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-navy-900 dark:text-white">กราฟแสดงยอดเงินปันผลรายเดือน (ม.ค. – ธ.ค.)</span>
+                <span class="text-[11px] text-slate-400">หน่วย: USD</span>
+              </div>
+              <div class="h-52 w-full">
+                <canvas id="dividendBarChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: Dividend By Stock Doughnut Chart + Read-Only Detailed Schedule Table -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+            <!-- Left: Dividend Per Stock Doughnut & Trailing 12M Yield Breakdown -->
+            <div class="lg:col-span-5 p-5 rounded-2xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between">
+              <div>
+                <h4 class="text-sm font-bold text-navy-900 dark:text-white">เงินปันผลรายหุ้น (<span id="divStockYearLabel">2569</span>)</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">สัดส่วนเงินปันผลและอัตราปันผลย้อนหลัง 1 ปี (Trailing 12M Yield)</p>
+              </div>
+              <div class="my-5 h-48 flex items-center justify-center relative">
+                <canvas id="dividendStockDoughnut"></canvas>
+              </div>
+              <div id="dividendStockBreakdownList" class="divide-y divide-slate-200/80 dark:divide-slate-700 text-xs">
+                <!-- Populated dynamically via JS -->
+              </div>
+            </div>
+
+            <!-- Right: Read-Only Dividend Schedule & Dynamic Status Dates Table -->
+            <div class="lg:col-span-7 flex flex-col justify-between space-y-4">
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                <div class="px-4 py-3 bg-slate-50 dark:bg-navy-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                  <span class="text-xs font-bold text-navy-900 dark:text-white">รายละเอียดกำหนดการเงินปันผลและสถานะ</span>
+                  <span id="divRecordCount" class="text-[11px] text-slate-500 dark:text-slate-400">0 รายการ</span>
+                </div>
+                <div class="overflow-x-auto max-h-80">
+                  <table class="w-full text-left border-collapse">
+                    <thead class="sticky top-0 z-10">
+                      <tr class="bg-slate-50 dark:bg-navy-800 border-b border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-500 dark:text-slate-300">
+                        <th class="py-2.5 px-4">หลักทรัพย์</th>
+                        <th class="py-2.5 px-3 text-right">จำนวนเงินปันผล</th>
+                        <th class="py-2.5 px-3 text-center">สถานะ</th>
+                        <th class="py-2.5 px-4">วันที่ตามสถานะ</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dividendScheduleTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                      <!-- Populated dynamically via JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Disclaimer Banner -->
+              <div class="p-4 rounded-xl bg-navy-900/5 dark:bg-white/5 border border-navy-900/10 dark:border-white/10 flex items-start space-x-3 text-xs text-slate-600 dark:text-slate-300">
+                <svg class="w-4 h-4 text-navy-900 dark:text-bronze-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <p class="leading-relaxed">
+                  วันที่จ่ายและจำนวนเงินปันผลที่แสดงเป็นเพียงการคาดการณ์โดยอ้างอิงจากข้อมูลย้อนหลัง 1 ปี และซิงก์จากฐานข้อมูล Google Sheets ของโครงการฯ ทั้งนี้อาจมีการเปลี่ยนแปลงตามผลประกอบการและประกาศอย่างเป็นทางการของบริษัท
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Special Motto Card (Portfolio) -->
-      <div class="bg-white rounded-2xl border-2 border-bronze-500 shadow-sm px-6 py-8 sm:px-10 sm:py-9 relative overflow-hidden">
+      <div class="bg-white dark:bg-navy-900 rounded-2xl border-2 border-bronze-500 shadow-sm px-6 py-8 sm:px-10 sm:py-9 relative overflow-hidden transition-colors">
         <div class="max-w-4xl mx-auto text-center space-y-2.5">
-          <blockquote class="text-lg sm:text-xl font-bold text-navy-900 leading-relaxed">
+          <blockquote class="text-lg sm:text-xl font-bold text-navy-900 dark:text-white leading-relaxed">
             “เพราะเราเชื่อว่าก้าวแรกนั้นสำคัญ ทันทีที่ตัดสินใจลงมือทำ... นั่นคือจุดเริ่มต้นของการเดินทาง”
           </blockquote>
-          <p class="text-xs sm:text-sm font-medium text-navy-900/80 italic">
+          <p class="text-xs sm:text-sm font-medium text-navy-900/80 dark:text-bronze-400 italic">
             "We believe the first step is everything—the moment you take action, your journey has begun."
           </p>
         </div>
         <div class="mt-6 pt-3 border-t border-bronze-500/30 flex justify-end">
           <div class="text-right">
-            <div class="text-sm font-bold text-navy-900">Aniruth Kaewkrajang</div>
-            <div class="text-xs font-medium text-navy-900/75">Founder, Gao T Chetd Project, Investor</div>
+            <div class="text-sm font-bold text-navy-900 dark:text-white">Aniruth Kaewkrajang</div>
+            <div class="text-xs font-medium text-navy-900/75 dark:text-slate-400">Founder, Gao T Chetd Project, Investor</div>
           </div>
         </div>
       </div>
@@ -597,10 +733,11 @@
     </div>
   </footer>
 
-  <!-- Interactive JavaScript: Finnhub Real-Time Quotes + Google Sheets Holdings Sync -->
+  <!-- Interactive JavaScript: Finnhub Real-Time Quotes + Google Sheets Holdings & Dividends Sync -->
   <script>
     const FINNHUB_API_KEY = "dc4lnspr01qsbokj5olgdc4lnspr01qsbokj5om0";
     const GOOGLE_SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSXmL9vgfIUxFaizRoLycQ0Rt-Akv9GNo6T1huzj-Ss6bZVw-UfUSNx9PMHT1BxS7-WdCOWSqTKpai5/pub?gid=1500373762&single=true&output=csv";
+    const DIVIDEND_SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSm-aF2szDG1NMtWpQps1neP23jAiFRb8FyUO7z5gIc9BGSyn6hdCw34-gUobLJRNZaomEjfnE5Ihbh/pub?output=csv";
 
     const STOCK_LOGOS = {
       'CHA': './logo-cha.png',
@@ -619,8 +756,8 @@
     };
 
     const DOUGHNUT_COLORS = ['#0B192C', '#B8B2A6', '#1E3A5F', '#64748B', '#94A3B8', '#334155'];
+    const DIVIDEND_DOUGHNUT_COLORS = ['#8B5CF6', '#38BDF8', '#10B981', '#0B192C', '#B8B2A6', '#64748B'];
 
-    // Fallback data synced with Google Finance average cost ($314.48 for GOOG, $10.53 for CHA)
     let portfolioState = {
       fxRate: 33.97,
       holdings: [
@@ -665,6 +802,20 @@
       }
     };
 
+    // ข้อมูลเงินปันผลสำรอง (ตรงตามคอลัมน์ใน Google Sheets ของโครงการ)
+    let dividendRecords = [
+      { symbol: 'CHA', name: 'Chagee Holdings Ltd', amountUSD: 67.96, trailingYieldPct: 25.75, status: 'ประกาศแล้ว', dateStr: '18 ธ.ค. 2569', yearBE: '2569', monthIdx: 11, timestamp: new Date(2026, 11, 18).getTime() },
+      { symbol: 'GOOG', name: 'Alphabet Inc.', amountUSD: 0.08, trailingYieldPct: 0.30, status: 'ประกาศแล้ว', dateStr: '14 ธ.ค. 2569', yearBE: '2569', monthIdx: 11, timestamp: new Date(2026, 11, 14).getTime() },
+      { symbol: 'CHA', name: 'Chagee Holdings Ltd', amountUSD: 67.96, trailingYieldPct: 25.75, status: 'คาดการณ์', dateStr: '10 ธ.ค. 2570', yearBE: '2570', monthIdx: 11, timestamp: new Date(2027, 11, 10).getTime() },
+      { symbol: 'GOOG', name: 'Alphabet Inc.', amountUSD: 0.08, trailingYieldPct: 0.30, status: 'คาดการณ์', dateStr: '9 มี.ค. 2570', yearBE: '2570', monthIdx: 2, timestamp: new Date(2027, 2, 9).getTime() },
+      { symbol: 'GOOG', name: 'Alphabet Inc.', amountUSD: 0.07, trailingYieldPct: 0.28, status: 'ได้รับแล้ว', dateStr: '15 ธ.ค. 2568', yearBE: '2568', monthIdx: 11, timestamp: new Date(2025, 11, 15).getTime() }
+    ];
+
+    let activeDividendYear = '2569';
+    let hideDividends = false;
+    let dividendBarInstance = null;
+    let dividendDoughnutInstance = null;
+
     let currentCurrency = 'THB';
     let currentTheme = 'light';
     let mainChartInstance = null;
@@ -701,6 +852,7 @@
       homeDoughnutInstance = createDoughnutChart('homeAllocationChart', homeDoughnutInstance, sortedHoldings);
       if (!document.getElementById('section-portfolio').classList.contains('hidden')) {
         detailDoughnutInstance = createDoughnutChart('detailAllocationChart', detailDoughnutInstance, sortedHoldings);
+        renderDividendDashboard();
       }
     }
 
@@ -811,7 +963,157 @@
           }
         }
       } catch (err) {
-        console.warn('Google Sheets sync warning:', err);
+        console.warn('Google Sheets holdings sync warning:', err);
+      }
+    }
+
+    // Helper: แปลงวันที่จาก Google Sheets (รองรับทั้ง ค.ศ. และ พ.ศ. เช่น 2569-12-18)
+    function parseSheetDateInfo(rawDate) {
+      if (!rawDate) return { dateStr: '-', yearBE: '2569', monthIdx: 0, timestamp: 0 };
+      const str = String(rawDate).trim();
+      const thaiMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+      const fullThaiMonths = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+
+      const isoMatch = str.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (isoMatch) {
+        let y = parseInt(isoMatch[1], 10);
+        const m = parseInt(isoMatch[2], 10) - 1;
+        const d = parseInt(isoMatch[3], 10);
+        const yearAD = y > 2400 ? y - 543 : y;
+        const yearBE = String(yearAD + 543);
+        const dt = new Date(yearAD, m, d);
+        return {
+          dateStr: `${d} ${thaiMonths[m] || ''} ${yearBE}`,
+          yearBE,
+          monthIdx: Math.max(0, Math.min(11, m)),
+          timestamp: dt.getTime()
+        };
+      }
+
+      const dmyMatch = str.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+      if (dmyMatch) {
+        const d = parseInt(dmyMatch[1], 10);
+        const m = parseInt(dmyMatch[2], 10) - 1;
+        let y = parseInt(dmyMatch[3], 10);
+        const yearAD = y > 2400 ? y - 543 : y;
+        const yearBE = String(yearAD + 543);
+        const dt = new Date(yearAD, m, d);
+        return {
+          dateStr: `${d} ${thaiMonths[m] || ''} ${yearBE}`,
+          yearBE,
+          monthIdx: Math.max(0, Math.min(11, m)),
+          timestamp: dt.getTime()
+        };
+      }
+
+      let detectedMonth = 0;
+      for (let i = 0; i < 12; i++) {
+        if (str.includes(thaiMonths[i]) || str.includes(fullThaiMonths[i])) {
+          detectedMonth = i;
+          break;
+        }
+      }
+      const yearMatch = str.match(/(25\d{2}|20\d{2})/);
+      let yearBE = '2569';
+      let yearAD = 2026;
+      if (yearMatch) {
+        const yNum = parseInt(yearMatch[1], 10);
+        yearBE = yNum > 2400 ? String(yNum) : String(yNum + 543);
+        yearAD = yNum > 2400 ? yNum - 543 : yNum;
+      }
+      const dayMatch = str.match(/^(\d{1,2})/);
+      const dayNum = dayMatch ? parseInt(dayMatch[1], 10) : 15;
+      const dt = new Date(yearAD, detectedMonth, dayNum);
+
+      return {
+        dateStr: str,
+        yearBE,
+        monthIdx: detectedMonth,
+        timestamp: dt.getTime()
+      };
+    }
+
+    // Step 1.5: Sync Dividend Schedule & Summary from Published Google Sheets CSV (ครบทั้ง 8 คอลัมน์)
+    async function syncGoogleSheetsDividends() {
+      const badge = document.getElementById('divSyncBadge');
+      try {
+        const url = DIVIDEND_SHEETS_CSV_URL + '&t=' + Date.now();
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+
+        if (rows.length >= 2) {
+          const header = rows[0].map(h => h.toLowerCase().trim());
+          const colYear = header.indexOf('year');
+          const colSymbol = header.indexOf('symbol');
+          const colName = header.indexOf('name');
+          const colAmount = header.indexOf('amount_usd');
+          const colYield = header.indexOf('trailing_yield_pct');
+          const colMonth = header.indexOf('month_num');
+          const colStatus = header.indexOf('status');
+          const colDate = header.indexOf('date_text');
+
+          const parsedRecords = [];
+          for (let i = 1; i < rows.length; i++) {
+            const r = rows[i];
+            if (!r || r.length < 4) continue;
+
+            const rawSym = (r[colSymbol !== -1 ? colSymbol : 1] || '').trim();
+            if (!rawSym || rawSym.toUpperCase() === 'TOTAL') continue;
+
+            const symbol = rawSym.includes(':') ? rawSym.split(':')[1].trim().toUpperCase() : rawSym.toUpperCase();
+            const holdingMatch = portfolioState.holdings.find(h => h.symbol === symbol);
+            const name = (colName !== -1 && r[colName]) ? r[colName].trim() : (holdingMatch ? holdingMatch.name : symbol);
+            const amountUSD = parseNum(r[colAmount !== -1 ? colAmount : 3]);
+            if (amountUSD <= 0) continue;
+
+            const trailingYieldPct = colYield !== -1 ? parseNum(r[colYield]) : 0;
+            const rawDate = (r[colDate !== -1 ? colDate : 7] || '').trim();
+            const dateInfo = parseSheetDateInfo(rawDate);
+
+            const yearBE = (colYear !== -1 && r[colYear]) ? String(r[colYear]).trim() : dateInfo.yearBE;
+            const monthNum = colMonth !== -1 ? parseInt(r[colMonth], 10) : NaN;
+            const monthIdx = (!isNaN(monthNum) && monthNum >= 1 && monthNum <= 12) ? (monthNum - 1) : dateInfo.monthIdx;
+
+            const rawStatus = (r[colStatus !== -1 ? colStatus : 6] || '').trim().toLowerCase();
+            let status = 'คาดการณ์';
+            if (rawStatus === 'received' || rawStatus.includes('ได้รับ')) {
+              status = 'ได้รับแล้ว';
+            } else if (rawStatus === 'declared' || rawStatus.includes('ประกาศ')) {
+              status = 'ประกาศแล้ว';
+            }
+
+            parsedRecords.push({
+              symbol,
+              name,
+              amountUSD,
+              trailingYieldPct,
+              status,
+              dateStr: dateInfo.dateStr,
+              yearBE,
+              monthIdx,
+              timestamp: dateInfo.timestamp
+            });
+          }
+
+          if (parsedRecords.length > 0) {
+            dividendRecords = parsedRecords;
+          }
+
+          if (badge) {
+            badge.className = 'px-2 py-0.5 text-[11px] font-medium rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+            badge.textContent = '● Synced with Google Sheets';
+          }
+        }
+      } catch (err) {
+        console.warn('Dividend Sheets sync warning:', err);
+        if (badge) {
+          badge.className = 'px-2 py-0.5 text-[11px] font-medium rounded-md bg-bronze-500/20 text-navy-900 dark:text-bronze-400 border border-bronze-500/40';
+          badge.textContent = '● แสดงข้อมูลสำรอง (รอการเชื่อมต่อ Sheets)';
+        }
+      } finally {
+        renderDividendDashboard();
       }
     }
 
@@ -900,13 +1202,296 @@
 
     async function syncAllData(isManual = false) {
       await syncGoogleSheetsStructure();
-      await syncFinnhubRealTimePrices(isManual);
+      await Promise.all([
+        syncFinnhubRealTimePrices(isManual),
+        syncGoogleSheetsDividends()
+      ]);
     }
 
+    // ==================== DIVIDEND UI & CHARTS FUNCTIONS ====================
+    function setDividendYear(yearKey, btnEl) {
+      activeDividendYear = yearKey;
+      document.querySelectorAll('.div-year-btn').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('text-slate-600', 'dark:text-slate-300');
+      });
+      if (btnEl) {
+        btnEl.classList.add('active');
+        btnEl.classList.remove('text-slate-600', 'dark:text-slate-300');
+      }
+      const labelText = yearKey === 'NEXT_1Y' ? '1 ปีข้างหน้า' : yearKey;
+      document.getElementById('divYearLabel').textContent = labelText;
+      document.getElementById('divStockYearLabel').textContent = labelText;
+      renderDividendDashboard();
+    }
+
+    function toggleHideDividends() {
+      hideDividends = !hideDividends;
+      renderDividendDashboard();
+    }
+
+    function renderDividendDashboard() {
+      const fx = portfolioState.fxRate;
+      const now = new Date();
+      const oneYearLater = new Date(now.getFullYear() + 1, now.getMonth(), now.getDate());
+
+      // กรองรายการปันผลตามปีที่เลือก
+      const filtered = dividendRecords.filter(rec => {
+        if (activeDividendYear === 'NEXT_1Y') {
+          if (!rec.timestamp) return rec.yearBE === '2569' || rec.yearBE === '2570';
+          return rec.timestamp >= now.getTime() && rec.timestamp <= oneYearLater.getTime();
+        }
+        return rec.yearBE === activeDividendYear;
+      });
+
+      // คำนวณยอดรวมรายปี รายเดือน รายวัน (ใช้ fxRate เดิมของระบบ)
+      const totalUSD = filtered.reduce((acc, r) => acc + r.amountUSD, 0);
+      const totalTHB = totalUSD * fx;
+      const monthlyUSD = totalUSD / 12;
+      const monthlyTHB = totalTHB / 12;
+      const dailyUSD = totalUSD / 365;
+      const dailyTHB = totalTHB / 365;
+
+      if (hideDividends) {
+        document.getElementById('divAnnualUSD').textContent = '•••• USD';
+        document.getElementById('divAnnualTHB').textContent = '≈ •••• THB';
+        document.getElementById('divMonthlyUSD').textContent = '•••• USD';
+        document.getElementById('divMonthlyTHB').textContent = '≈ •••• THB';
+        document.getElementById('divDailyUSD').textContent = '•••• USD';
+        document.getElementById('divDailyTHB').textContent = '≈ •••• THB';
+      } else {
+        document.getElementById('divAnnualUSD').textContent = `${totalUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`;
+        document.getElementById('divAnnualTHB').textContent = `≈ ${totalTHB.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} THB`;
+        document.getElementById('divMonthlyUSD').textContent = `${monthlyUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`;
+        document.getElementById('divMonthlyTHB').textContent = `≈ ${monthlyTHB.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} THB`;
+        document.getElementById('divDailyUSD').textContent = `${dailyUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`;
+        document.getElementById('divDailyTHB').textContent = `≈ ${dailyTHB.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} THB`;
+      }
+
+      // เตรียมข้อมูลกราฟแท่งรายเดือน (ม.ค. - ธ.ค.) แยกตามสถานะ
+      const receivedByMonth = new Array(12).fill(0);
+      const declaredByMonth = new Array(12).fill(0);
+      const estimatedByMonth = new Array(12).fill(0);
+
+      filtered.forEach(r => {
+        const m = r.monthIdx;
+        if (r.status === 'ได้รับแล้ว') receivedByMonth[m] += r.amountUSD;
+        else if (r.status === 'ประกาศแล้ว') declaredByMonth[m] += r.amountUSD;
+        else estimatedByMonth[m] += r.amountUSD;
+      });
+
+      renderDividendBarChart(receivedByMonth, declaredByMonth, estimatedByMonth);
+
+      // สรุปเงินปันผลรายหุ้น + Trailing 12M Yield จากคอลัมน์ trailing_yield_pct
+      const stockMap = {};
+      filtered.forEach(r => {
+        if (!stockMap[r.symbol]) {
+          stockMap[r.symbol] = {
+            symbol: r.symbol,
+            name: r.name,
+            totalUSD: 0,
+            trailingYieldPct: r.trailingYieldPct || 0
+          };
+        }
+        stockMap[r.symbol].totalUSD += r.amountUSD;
+        if (r.trailingYieldPct > 0) {
+          stockMap[r.symbol].trailingYieldPct = r.trailingYieldPct;
+        }
+      });
+
+      const stockList = Object.values(stockMap).sort((a, b) => b.totalUSD - a.totalUSD);
+      renderDividendDoughnutChart(stockList);
+
+      const breakdownEl = document.getElementById('dividendStockBreakdownList');
+      if (stockList.length === 0) {
+        breakdownEl.innerHTML = `<div class="py-4 text-center text-slate-400">ไม่มีข้อมูลเงินปันผลในช่วงเวลาที่เลือก</div>`;
+      } else {
+        breakdownEl.innerHTML = stockList.map((st, idx) => {
+          const sharePct = totalUSD > 0 ? (st.totalUSD / totalUSD) * 100 : 0;
+          const colorHex = DIVIDEND_DOUGHNUT_COLORS[idx % DIVIDEND_DOUGHNUT_COLORS.length];
+
+          return `
+            <div class="py-2.5 flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${colorHex}"></span>
+                <div>
+                  <span class="font-bold text-navy-900 dark:text-white">${st.symbol}</span>
+                  <span class="text-[11px] text-slate-400 ml-1">(${sharePct.toFixed(2)}%)</span>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">อัตราย้อนหลัง 1 ปี ${st.trailingYieldPct.toFixed(2)}%</div>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="font-bold text-navy-900 dark:text-white">${hideDividends ? '••••' : '$' + st.totalUSD.toFixed(2) + ' USD'}</div>
+                <div class="text-[10px] text-slate-400">${hideDividends ? '' : '≈ ฿' + (st.totalUSD * fx).toFixed(2)}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // เติมตารางกำหนดการจ่ายปันผลและสถานะ (เขียว = ได้รับแล้ว, ม่วง = ประกาศแล้ว, ฟ้าอ่อน = คาดการณ์)
+      document.getElementById('divRecordCount').textContent = `${filtered.length} รายการ`;
+      const tbody = document.getElementById('dividendScheduleTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400">ยังไม่มีรายการจ่ายปันผลในช่วงเวลาที่เลือก</td></tr>`;
+      } else {
+        const sortedRecords = [...filtered].sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+        tbody.innerHTML = sortedRecords.map((rec, idx) => {
+          // ค่าเริ่มต้น: คาดการณ์ = สีฟ้าอ่อน (Sky Blue)
+          let badgeStyle = 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-800';
+          if (rec.status === 'ได้รับแล้ว') {
+            // ได้รับแล้ว = สีเขียว (Emerald)
+            badgeStyle = 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
+          } else if (rec.status === 'ประกาศแล้ว') {
+            // ประกาศแล้ว = สีม่วง (Violet)
+            badgeStyle = 'bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-800';
+          }
+
+          return `
+            <tr class="hover:bg-slate-50/70 dark:hover:bg-navy-800/50 transition">
+              <td class="py-3 px-4">
+                <div class="flex items-center space-x-2.5">
+                  ${renderSymbolAvatar(rec.symbol, 'w-7 h-7', idx)}
+                  <div>
+                    <div class="font-bold text-navy-900 dark:text-white">${rec.symbol}</div>
+                    <div class="text-[11px] text-slate-400">${rec.name}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-3 text-right font-bold text-navy-900 dark:text-white">
+                ${hideDividends ? '••••' : '$' + rec.amountUSD.toFixed(2)}
+                <div class="text-[10px] font-normal text-slate-400">${hideDividends ? '' : '≈ ฿' + (rec.amountUSD * fx).toFixed(2)}</div>
+              </td>
+              <td class="py-3 px-3 text-center">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeStyle}">
+                  ${rec.status}
+                </span>
+              </td>
+              <td class="py-3 px-4 text-slate-600 dark:text-slate-300 font-medium">
+                ${rec.dateStr}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderDividendBarChart(receivedData, declaredData, estimatedData) {
+      const canvas = document.getElementById('dividendBarChart');
+      if (!canvas) return;
+      if (dividendBarInstance) dividendBarInstance.destroy();
+
+      const isDark = currentTheme === 'dark';
+      const gridColor = isDark ? '#1E293B' : '#E2E8F0';
+      const tickColor = isDark ? '#94A3B8' : '#64748B';
+
+      dividendBarInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'],
+          datasets: [
+            {
+              label: 'ได้รับแล้ว',
+              data: hideDividends ? new Array(12).fill(0) : receivedData,
+              backgroundColor: '#10B981', // สีเขียว
+              borderRadius: 4
+            },
+            {
+              label: 'ประกาศแล้ว',
+              data: hideDividends ? new Array(12).fill(0) : declaredData,
+              backgroundColor: '#8B5CF6', // สีม่วง
+              borderRadius: 4
+            },
+            {
+              label: 'คาดการณ์',
+              data: hideDividends ? new Array(12).fill(0) : estimatedData,
+              backgroundColor: '#38BDF8', // สีฟ้าอ่อน
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0B192C',
+              titleFont: { family: '"Noto Sans Thai", sans-serif' },
+              bodyFont: { family: '"Noto Sans Thai", sans-serif' },
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: $${Number(ctx.raw).toFixed(2)} USD`
+              }
+            }
+          },
+          scales: {
+            x: {
+              stacked: true,
+              grid: { display: false },
+              ticks: { font: { family: '"Noto Sans Thai", sans-serif', size: 11 }, color: tickColor }
+            },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              grid: { color: gridColor },
+              ticks: {
+                font: { family: '"Noto Sans Thai", sans-serif', size: 11 },
+                color: tickColor,
+                callback: (v) => '$' + v
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderDividendDoughnutChart(stockList) {
+      const canvas = document.getElementById('dividendStockDoughnut');
+      if (!canvas) return;
+      if (dividendDoughnutInstance) dividendDoughnutInstance.destroy();
+
+      const isDark = currentTheme === 'dark';
+      const hasData = stockList.length > 0 && !hideDividends;
+
+      dividendDoughnutInstance = new Chart(canvas.getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels: hasData ? stockList.map(s => s.symbol) : ['ไม่มีข้อมูล'],
+          datasets: [{
+            data: hasData ? stockList.map(s => s.totalUSD) : [1],
+            backgroundColor: hasData
+              ? stockList.map((_, idx) => DIVIDEND_DOUGHNUT_COLORS[idx % DIVIDEND_DOUGHNUT_COLORS.length])
+              : [isDark ? '#1E293B' : '#E2E8F0'],
+            borderWidth: 2,
+            borderColor: isDark ? '#0B192C' : '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          cutout: '68%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              enabled: hasData,
+              backgroundColor: '#0B192C',
+              bodyFont: { family: '"Noto Sans Thai", sans-serif' },
+              callbacks: {
+                label: (ctx) => `${ctx.label}: $${Number(ctx.raw).toFixed(2)} USD`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // ==================== MAIN PORTFOLIO UI RENDERING ====================
     function renderAllPortfolioUI() {
       const { summary, holdings } = portfolioState;
 
-      // 1. Hero Summary & Enlarged Daily Change Badge (+30%)
+      // 1. Hero Summary
       document.getElementById('heroTotalValue').textContent = formatMoney(summary.marketValueTHB);
       const heroBadge = document.getElementById('heroTodayBadge');
       const isTodayUp = summary.todayPLTHB >= 0;
@@ -931,7 +1516,7 @@
 
       document.getElementById('cardAssetCount').textContent = `${holdings.length} หลักทรัพย์ (US)`;
 
-      // 3. Holdings Table (Home) with Average Cost (USD) column
+      // 3. Holdings Table (Home)
       const holdingsBody = document.getElementById('holdingsTableBody');
       holdingsBody.innerHTML = holdings.map((h, idx) => {
         const dayColor = h.dailyChangePct >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
@@ -1032,6 +1617,7 @@
       homeDoughnutInstance = createDoughnutChart('homeAllocationChart', homeDoughnutInstance, sortedHoldings);
       if (!document.getElementById('section-portfolio').classList.contains('hidden')) {
         detailDoughnutInstance = createDoughnutChart('detailAllocationChart', detailDoughnutInstance, sortedHoldings);
+        renderDividendDashboard();
       }
     }
 
@@ -1198,6 +1784,7 @@
       if (tabName === 'portfolio') {
         const sortedHoldings = [...portfolioState.holdings].sort((a, b) => b.allocationPct - a.allocationPct);
         detailDoughnutInstance = createDoughnutChart('detailAllocationChart', detailDoughnutInstance, sortedHoldings);
+        renderDividendDashboard();
       }
     }
 
@@ -1260,9 +1847,10 @@
         syncFinnhubRealTimePrices(false);
       }, 15000);
 
-      // ซิงก์โครงสร้างพอร์ตและอัตราแลกเปลี่ยนจาก Google Sheets ทุกๆ 5 นาที
+      // ซิงก์โครงสร้างพอร์ต อัตราแลกเปลี่ยน และข้อมูลปันผลจาก Google Sheets ทุกๆ 5 นาที
       setInterval(() => {
         syncGoogleSheetsStructure();
+        syncGoogleSheetsDividends();
       }, 300000);
     });
   </script>
