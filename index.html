@@ -599,75 +599,16 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: NEWS ==================== -->
+    <!-- ==================== TAB 4: NEWS (SYNCED FROM DATABASE - READ ONLY) ==================== -->
     <section id="section-news" class="hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-navy-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
-        <div>
-          <h2 class="text-lg font-bold text-navy-900 dark:text-white">บันทึกการลงทุน & ข่าวสารสำคัญ (Portfolio Journal)</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ติดตามความเคลื่อนไหวการปรับพอร์ต บทวิเคราะห์ และบทความจากโครงการก้าวที่เจ็ด</p>
-        </div>
-        <button onclick="togglePostModal()" class="px-4 py-2 bg-navy-900 dark:bg-bronze-500 text-white dark:text-navy-900 text-xs font-semibold rounded-xl hover:opacity-90 transition self-start sm:self-auto">
-          + เขียนอัปเดตใหม่
-        </button>
+      <div class="bg-white dark:bg-navy-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
+        <h2 class="text-lg font-bold text-navy-900 dark:text-white">บันทึกการลงทุน & ข่าวสารสำคัญ (Portfolio Journal)</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ติดตามความเคลื่อนไหวการปรับพอร์ต บทวิเคราะห์ และบทความจากโครงการก้าวที่เจ็ด</p>
       </div>
 
-      <!-- New Post Form (Hidden by default) -->
-      <div id="newPostForm" class="hidden bg-white dark:bg-navy-900 p-6 rounded-2xl border border-bronze-500 shadow-sm space-y-4">
-        <h3 class="text-sm font-bold text-navy-900 dark:text-white">เพิ่มบันทึกอัปเดตพอร์ตใหม่</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <input type="text" id="postTitle" placeholder="หัวข้อบทความ / อัปเดต..." class="w-full px-3.5 py-2 text-sm bg-white dark:bg-navy-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-navy-900" />
-          <select id="postCategory" class="w-full px-3.5 py-2 text-sm bg-white dark:bg-navy-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-navy-900">
-            <option value="Portfolio Update">อัปเดตพอร์ตการลงทุน</option>
-            <option value="Market Insight">บทวิเคราะห์ตลาด</option>
-            <option value="Investment Philosophy">หลักการลงทุน</option>
-          </select>
-        </div>
-        <input type="url" id="postUrl" placeholder="ลิงก์อ่านข่าวเต็มบน Google Sites (เช่น https://sites.google.com/...) — ไม่บังคับ" class="w-full px-3.5 py-2 text-sm bg-white dark:bg-navy-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-navy-900" />
-        <textarea id="postContent" rows="3" placeholder="รายละเอียดเนื้อหา..." class="w-full px-3.5 py-2 text-sm bg-white dark:bg-navy-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-navy-900"></textarea>
-        <div class="flex justify-end space-x-2">
-          <button onclick="togglePostModal()" class="px-4 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800 rounded-lg">ยกเลิก</button>
-          <button onclick="addNewPost()" class="px-4 py-2 text-xs font-semibold bg-navy-900 dark:bg-bronze-500 text-white dark:text-navy-900 rounded-lg hover:opacity-90">เผยแพร่บทความ</button>
-        </div>
-      </div>
-
-      <!-- Articles Grid -->
+      <!-- Articles Grid (2 Columns per row - Original Card Design + Optional Drive Image) -->
       <div id="articlesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <article class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 flex flex-col justify-between transition-colors hover:border-bronze-500/70">
-          <div>
-            <div class="flex items-center justify-between text-xs mb-3">
-              <span class="px-2.5 py-1 rounded-md bg-navy-900/5 dark:bg-white/10 text-navy-900 dark:text-bronze-400 font-semibold">อัปเดตพอร์ตการลงทุน</span>
-              <span class="text-slate-400">27 พ.ย. 2569</span>
-            </div>
-            <h3 class="text-base font-bold text-navy-900 dark:text-white mb-2">
-              <a href="https://sites.google.com/ruthshopclub.com/7th-step-news/%E0%B8%AB%E0%B8%99%E0%B8%B2%E0%B9%81%E0%B8%A3%E0%B8%81" target="_blank" rel="noopener noreferrer" class="hover:text-bronze-600 dark:hover:text-bronze-400 transition">
-                อัปเกรดระบบดึงราคาหุ้นเรียลไทม์ผ่าน Finnhub Market Data API
-              </a>
-            </h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              เชื่อมต่อฟีดราคาตลาดหลักทรัพย์สหรัฐฯ แบบเรียลไทม์เข้ากับข้อมูลสัดส่วนการถือครองบน Google Sheets เพื่อให้ผู้ติดตามสามารถดูมูลค่าพอร์ตและการเปลี่ยนแปลงของตลาดได้อย่างแม่นยำและโปร่งใสตลอดช่วงเวลาเปิดทำการ
-            </p>
-          </div>
-          <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
-            <span class="text-slate-400">By Founder Gao T Chetd Project</span>
-            <a href="https://sites.google.com/ruthshopclub.com/7th-step-news/%E0%B8%AB%E0%B8%99%E0%B8%B2%E0%B9%81%E0%B8%A3%E0%B8%81" target="_blank" rel="noopener noreferrer" class="inline-flex items-center font-semibold text-navy-900 dark:text-bronze-400 hover:underline shrink-0">
-              อ่านเนื้อหาข่าวเต็ม →
-            </a>
-          </div>
-        </article>
-
-        <article class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 flex flex-col justify-between transition-colors">
-          <div>
-            <div class="flex items-center justify-between text-xs mb-3">
-              <span class="px-2.5 py-1 rounded-md bg-bronze-500/15 text-navy-900 dark:text-bronze-400 font-semibold">หลักการลงทุน</span>
-              <span class="text-slate-400">20 พ.ย. 2569</span>
-            </div>
-            <h3 class="text-base font-bold text-navy-900 dark:text-white mb-2">ประกาศใช้นโยบายการลงทุน 7 ประการตามแนวทาง Value Investing</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              กำหนดธรรมนูญการลงทุน 7 ข้อขององค์กรเพื่อเป็นกรอบวินัยในการคัดเลือกหุ้น ตราสารทางการเงิน และอนุพันธ์ เน้นย้ำการแยกแยะการลงทุนออกจากการเก็งกำไร และการปล่อยให้พลังดอกเบี้ยทบต้นทำงานอย่างยั่งยืน
-            </p>
-          </div>
-          <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-400">By Founder Gao T Chetd Project</div>
-        </article>
+        <!-- Populated dynamically from Google Sheets CMS -->
       </div>
     </section>
 
@@ -732,11 +673,12 @@
     </div>
   </footer>
 
-  <!-- Interactive JavaScript: Finnhub Real-Time Quotes + Google Sheets Holdings & Dividends Sync -->
+  <!-- Interactive JavaScript: Finnhub Real-Time Quotes + Database Holdings, Dividends & News Sync -->
   <script>
     const FINNHUB_API_KEY = "dc4lnspr01qsbokj5olgdc4lnspr01qsbokj5om0";
     const GOOGLE_SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSXmL9vgfIUxFaizRoLycQ0Rt-Akv9GNo6T1huzj-Ss6bZVw-UfUSNx9PMHT1BxS7-WdCOWSqTKpai5/pub?gid=1500373762&single=true&output=csv";
     const DIVIDEND_SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSm-aF2szDG1NMtWpQps1neP23jAiFRb8FyUO7z5gIc9BGSyn6hdCw34-gUobLJRNZaomEjfnE5Ihbh/pub?output=csv";
+    const NEWS_SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT0Z0uCh72x6PX2BJBFl9ATVD35fx83dKakW3pubY-zN47187eaEC_k3_bKixbmQcA4IcXY2INIqFHs/pub?output=csv";
 
     const STOCK_LOGOS = {
       'CHA': './logo-cha.png',
@@ -808,6 +750,28 @@
       { symbol: 'CHA', name: 'Chagee Holdings Ltd', amountUSD: 67.96, trailingYieldPct: 25.75, status: 'คาดการณ์', dateStr: '10 ธ.ค. 2570', yearBE: '2570', monthIdx: 11, timestamp: new Date(2027, 11, 10).getTime() },
       { symbol: 'GOOG', name: 'Alphabet Inc.', amountUSD: 0.08, trailingYieldPct: 0.30, status: 'คาดการณ์', dateStr: '16 มี.ค. 2570', yearBE: '2570', monthIdx: 2, timestamp: new Date(2027, 2, 16).getTime() },
       { symbol: 'GOOG', name: 'Alphabet Inc.', amountUSD: 0.07, trailingYieldPct: 0.28, status: 'ได้รับแล้ว', dateStr: '15 ธ.ค. 2568', yearBE: '2568', monthIdx: 11, timestamp: new Date(2025, 11, 15).getTime() }
+    ];
+
+    // ข้อมูลข่าวสารสำรอง (ตรงตามชีต News & Journal CMS)
+    let newsArticles = [
+      {
+        category: 'อัปเดตพอร์ตการลงทุน',
+        date_text: '27 พ.ย. 2569',
+        title: 'อัปเกรดระบบดึงราคาหุ้นเรียลไทม์ผ่าน Finnhub Market Data API',
+        summary: 'เชื่อมต่อฟีดราคาตลาดหลักทรัพย์สหรัฐฯ แบบเรียลไทม์เข้ากับข้อมูลสัดส่วนการถือครองบน Google Sheets เพื่อให้ผู้ติดตามสามารถดูมูลค่าพอร์ตและการเปลี่ยนแปลงของตลาดได้อย่างแม่นยำและโปร่งใสตลอดช่วงเวลาเปิดทำการ',
+        image_url: '',
+        article_url: 'https://sites.google.com/ruthshopclub.com/7th-step-news/%E0%B8%AB%E0%B8%99%E0%B8%B2%E0%B9%81%E0%B8%A3%E0%B8%81',
+        author: 'By Founder Gao T Chetd Project'
+      },
+      {
+        category: 'หลักการลงทุน',
+        date_text: '20 พ.ย. 2569',
+        title: 'ประกาศใช้นโยบายการลงทุน 7 ประการตามแนวทาง Value Investing',
+        summary: 'กำหนดธรรมนูญการลงทุน 7 ข้อขององค์กรเพื่อเป็นกรอบวินัยในการคัดเลือกหุ้น ตราสารทางการเงิน และอนุพันธ์ เน้นย้ำการแยกแยะการลงทุนออกจากการเก็งกำไร และการปล่อยให้พลังดอกเบี้ยทบต้นทำงานอย่างยั่งยืน',
+        image_url: '',
+        article_url: '',
+        author: 'By Founder Gao T Chetd Project'
+      }
     ];
 
     let activeDividendYear = '2569';
@@ -886,28 +850,65 @@
     }
 
     function parseCSV(text) {
-      const lines = text.trim().split(/\r?\n/);
-      return lines.map(line => {
-        const result = [];
-        let cur = '';
-        let inQuotes = false;
-        for (let i = 0; i < line.length; i++) {
-          const ch = line[i];
-          if (ch === '"') {
-            inQuotes = !inQuotes;
-          } else if (ch === ',' && !inQuotes) {
-            result.push(cur.trim());
-            cur = '';
+      const rows = [];
+      let row = [];
+      let cur = '';
+      let inQuotes = false;
+      const str = text.trim();
+
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        const nextCh = str[i + 1];
+
+        if (ch === '"') {
+          if (inQuotes && nextCh === '"') {
+            cur += '"';
+            i++;
           } else {
-            cur += ch;
+            inQuotes = !inQuotes;
           }
+        } else if (ch === ',' && !inQuotes) {
+          row.push(cur.trim());
+          cur = '';
+        } else if ((ch === '\n' || (ch === '\r' && nextCh === '\n')) && !inQuotes) {
+          if (ch === '\r') i++;
+          row.push(cur.trim());
+          rows.push(row);
+          row = [];
+          cur = '';
+        } else {
+          cur += ch;
         }
-        result.push(cur.trim());
-        return result;
-      });
+      }
+      if (cur !== '' || row.length > 0) {
+        row.push(cur.trim());
+        rows.push(row);
+      }
+      return rows;
     }
 
-    // Step 1: Sync Holdings structure & FX rate from Google Sheets CSV
+    // แปลงลิงก์ Google Drive ทุกรูปแบบให้เป็นลิงก์แสดงรูปภาพโดยตรง (Direct Embed Image URL)
+    function formatDriveImageUrl(rawUrl) {
+      if (!rawUrl) return '';
+      const url = String(rawUrl).trim();
+      if (!url) return '';
+
+      // รูปแบบ https://drive.google.com/file/d/FILE_ID/view...
+      const fileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (fileMatch && fileMatch[1]) {
+        return `https://drive.google.com/thumbnail?id=${fileMatch[1]}&sz=w1000`;
+      }
+
+      // รูปแบบ https://drive.google.com/open?id=FILE_ID หรือ uc?id=FILE_ID
+      const idParamMatch = url.match(/drive\.google\.com\/(?:open|uc)\?.*?id=([a-zA-Z0-9_-]+)/);
+      if (idParamMatch && idParamMatch[1]) {
+        return `https://drive.google.com/thumbnail?id=${idParamMatch[1]}&sz=w1000`;
+      }
+
+      return url;
+    }
+
+    // Step 1: Sync Holdings structure & FX rate from CSV
     async function syncGoogleSheetsStructure() {
       try {
         const cacheBusterUrl = GOOGLE_SHEETS_CSV_URL + '&t=' + Date.now();
@@ -962,11 +963,11 @@
           }
         }
       } catch (err) {
-        console.warn('Google Sheets holdings sync warning:', err);
+        console.warn('Holdings sync warning:', err);
       }
     }
 
-    // Helper: แปลงวันที่จาก Google Sheets (รองรับทั้ง ค.ศ. และ พ.ศ. เช่น 2569-12-04)
+    // Helper: แปลงวันที่จากฐานข้อมูล (รองรับทั้ง ค.ศ. และ พ.ศ. เช่น 2569-12-04)
     function parseSheetDateInfo(rawDate) {
       if (!rawDate) return { dateStr: '-', yearBE: '2569', monthIdx: 0, timestamp: 0 };
       const str = String(rawDate).trim();
@@ -1032,7 +1033,7 @@
       };
     }
 
-    // Step 1.5: Sync Dividend Schedule & Summary from Published Database CSV (ครบทั้ง 8 คอลัมน์)
+    // Step 1.5: Sync Dividend Schedule & Summary from Published Database CSV
     async function syncGoogleSheetsDividends() {
       try {
         const url = DIVIDEND_SHEETS_CSV_URL + '&t=' + Date.now();
@@ -1104,6 +1105,111 @@
       } finally {
         renderDividendDashboard();
       }
+    }
+
+    // Step 1.8: Sync News & Journal Articles from Published Google Sheets CMS
+    async function syncGoogleSheetsNews() {
+      try {
+        const url = NEWS_SHEETS_CSV_URL + '&t=' + Date.now();
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+
+        if (rows.length >= 2) {
+          const header = rows[0].map(h => h.toLowerCase().trim());
+          const colCat = header.indexOf('category');
+          const colDate = header.indexOf('date_text');
+          const colTitle = header.indexOf('title');
+          const colSummary = header.indexOf('summary');
+          const colImage = header.indexOf('image_url');
+          const colArticle = header.indexOf('article_url');
+          const colAuthor = header.indexOf('author');
+
+          const parsedNews = [];
+          for (let i = 1; i < rows.length; i++) {
+            const r = rows[i];
+            if (!r || r.length < 3) continue;
+
+            const title = (r[colTitle !== -1 ? colTitle : 2] || '').trim();
+            const summary = (r[colSummary !== -1 ? colSummary : 3] || '').trim();
+            if (!title && !summary) continue;
+
+            parsedNews.push({
+              category: (r[colCat !== -1 ? colCat : 0] || 'อัปเดตพอร์ตการลงทุน').trim(),
+              date_text: (r[colDate !== -1 ? colDate : 1] || '').trim(),
+              title,
+              summary,
+              image_url: (r[colImage !== -1 ? colImage : 4] || '').trim(),
+              article_url: (r[colArticle !== -1 ? colArticle : 5] || '').trim(),
+              author: (r[colAuthor !== -1 ? colAuthor : 6] || 'By Founder Gao T Chetd Project').trim()
+            });
+          }
+
+          if (parsedNews.length > 0) {
+            newsArticles = parsedNews;
+          }
+        }
+      } catch (err) {
+        console.warn('News sync warning:', err);
+      } finally {
+        renderNewsArticles();
+      }
+    }
+
+    // Render News Cards (Original Card Layout + Optional Drive Image)
+    function renderNewsArticles() {
+      const container = document.getElementById('articlesContainer');
+      if (!container) return;
+
+      if (newsArticles.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-400">ยังไม่มีบทความหรือบันทึกการลงทุนในขณะนี้</div>`;
+        return;
+      }
+
+      container.innerHTML = newsArticles.map(art => {
+        const directImgUrl = formatDriveImageUrl(art.image_url);
+        const hasUrl = Boolean(art.article_url);
+
+        const imageBlockHTML = directImgUrl
+          ? `<div class="mb-4 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-navy-800 aspect-video">
+               ${hasUrl
+                 ? `<a href="${art.article_url}" target="_blank" rel="noopener noreferrer" class="block w-full h-full">
+                      <img src="${directImgUrl}" alt="${art.title}" loading="lazy" onerror="this.parentElement.parentElement.style.display='none'" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                    </a>`
+                 : `<img src="${directImgUrl}" alt="${art.title}" loading="lazy" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover" />`
+               }
+             </div>`
+          : '';
+
+        const titleHTML = hasUrl
+          ? `<a href="${art.article_url}" target="_blank" rel="noopener noreferrer" class="hover:text-bronze-600 dark:hover:text-bronze-400 transition">${art.title}</a>`
+          : art.title;
+
+        const footerHTML = hasUrl
+          ? `<div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
+               <span class="text-slate-400">${art.author}</span>
+               <a href="${art.article_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center font-semibold text-navy-900 dark:text-bronze-400 hover:underline shrink-0">
+                 อ่านเนื้อหาข่าวเต็ม →
+               </a>
+             </div>`
+          : `<div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-400">${art.author}</div>`;
+
+        return `
+          <article class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 flex flex-col justify-between transition-colors hover:border-bronze-500/70">
+            <div>
+              ${imageBlockHTML}
+              <div class="flex items-center justify-between text-xs mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-navy-900/5 dark:bg-white/10 text-navy-900 dark:text-bronze-400 font-semibold">${art.category}</span>
+                <span class="text-slate-400">${art.date_text}</span>
+              </div>
+              <h3 class="text-base font-bold text-navy-900 dark:text-white mb-2">${titleHTML}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${art.summary}</p>
+            </div>
+            ${footerHTML}
+          </article>
+        `;
+      }).join('');
     }
 
     // Step 2: Fetch Real-Time Stock Prices from Finnhub API
@@ -1193,7 +1299,8 @@
       await syncGoogleSheetsStructure();
       await Promise.all([
         syncFinnhubRealTimePrices(isManual),
-        syncGoogleSheetsDividends()
+        syncGoogleSheetsDividends(),
+        syncGoogleSheetsNews()
       ]);
     }
 
@@ -1775,50 +1882,9 @@
         const sortedHoldings = [...portfolioState.holdings].sort((a, b) => b.allocationPct - a.allocationPct);
         detailDoughnutInstance = createDoughnutChart('detailAllocationChart', detailDoughnutInstance, sortedHoldings);
         renderDividendDashboard();
+      } else if (tabName === 'news') {
+        renderNewsArticles();
       }
-    }
-
-    function togglePostModal() {
-      document.getElementById('newPostForm').classList.toggle('hidden');
-    }
-
-    function addNewPost() {
-      const title = document.getElementById('postTitle').value.trim();
-      const cat = document.getElementById('postCategory').value;
-      const url = document.getElementById('postUrl').value.trim();
-      const content = document.getElementById('postContent').value.trim();
-      if (!title || !content) return;
-
-      const titleHTML = url
-        ? `<a href="${url}" target="_blank" rel="noopener noreferrer" class="hover:text-bronze-600 dark:hover:text-bronze-400 transition">${title}</a>`
-        : title;
-
-      const footerHTML = url
-        ? `<div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
-             <span class="text-slate-400">By Founder Gao T Chetd Project</span>
-             <a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center font-semibold text-navy-900 dark:text-bronze-400 hover:underline shrink-0">อ่านเนื้อหาข่าวเต็ม →</a>
-           </div>`
-        : `<div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-400">By Founder Gao T Chetd Project</div>`;
-
-      const container = document.getElementById('articlesContainer');
-      const article = document.createElement('article');
-      article.className = 'bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 flex flex-col justify-between transition-colors hover:border-bronze-500/70';
-      article.innerHTML = `
-        <div>
-          <div class="flex items-center justify-between text-xs mb-3">
-            <span class="px-2.5 py-1 rounded-md bg-navy-900/5 dark:bg-white/10 text-navy-900 dark:text-bronze-400 font-semibold">${cat}</span>
-            <span class="text-slate-400">${getThaiBuddhistDate()}</span>
-          </div>
-          <h3 class="text-base font-bold text-navy-900 dark:text-white mb-2">${titleHTML}</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${content}</p>
-        </div>
-        ${footerHTML}
-      `;
-      container.prepend(article);
-      document.getElementById('postTitle').value = '';
-      document.getElementById('postUrl').value = '';
-      document.getElementById('postContent').value = '';
-      togglePostModal();
     }
 
     function handleContactSubmit(e) {
@@ -1830,6 +1896,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       recalculateTotals();
       renderAllPortfolioUI();
+      renderNewsArticles();
       syncAllData(false);
 
       // ดึงราคาเรียลไทม์จาก Finnhub API ทุกๆ 15 วินาทีโดยไม่ต้องรีเฟรชหน้าเว็บ
@@ -1837,10 +1904,11 @@
         syncFinnhubRealTimePrices(false);
       }, 15000);
 
-      // ซิงก์โครงสร้างพอร์ต อัตราแลกเปลี่ยน และข้อมูลปันผลทุกๆ 5 นาที
+      // ซิงก์โครงสร้างพอร์ต อัตราแลกเปลี่ยน ข้อมูลปันผล และข่าวสารจากฐานข้อมูลทุกๆ 5 นาที
       setInterval(() => {
         syncGoogleSheetsStructure();
         syncGoogleSheetsDividends();
+        syncGoogleSheetsNews();
       }, 300000);
     });
   </script>
