@@ -270,6 +270,22 @@
           </div>
         </div>
 
+        <!-- Latest News & Journal Section on Home Page (Synced with News CMS) -->
+        <div class="space-y-4">
+          <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-colors">
+            <div>
+              <h3 class="text-base font-bold text-navy-900 dark:text-white">บันทึกการลงทุน & ข่าวสารสำคัญ (Portfolio Journal)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ติดตามความเคลื่อนไหวการปรับพอร์ต บทวิเคราะห์ และบทความล่าสุดจากโครงการก้าวที่เจ็ด</p>
+            </div>
+            <button onclick="switchTab('news')" class="text-xs font-semibold text-navy-900 dark:text-bronze-400 hover:underline self-start sm:self-auto shrink-0">
+              ดูข่าวสารทั้งหมด →
+            </button>
+          </div>
+          <div id="homeArticlesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Populated dynamically from Google Sheets CMS -->
+          </div>
+        </div>
+
         <!-- Special Motto Card (Home) -->
         <div class="bg-white dark:bg-navy-900 rounded-2xl border-2 border-bronze-500 shadow-sm px-6 py-8 sm:px-10 sm:py-9 relative overflow-hidden transition-colors">
           <div class="max-w-4xl mx-auto text-center space-y-2.5">
@@ -683,6 +699,11 @@
     const STOCK_LOGOS = {
       'CHA': './logo-cha.png',
       'GOOG': './logo-goog.png'
+    };
+
+    const STOCK_INVESTING_URLS = {
+      'CHA': 'https://th.investing.com/equities/chagee-holdings-ltd',
+      'GOOG': 'https://th.investing.com/equities/google-inc-c'
     };
 
     const THESIS_MAP = {
@@ -1157,17 +1178,22 @@
       }
     }
 
-    // Render News Cards (Original Card Layout + Optional Drive Image)
+    // Render News Cards (Original Card Layout + Drive Image on Both Home & News Tabs)
     function renderNewsArticles() {
-      const container = document.getElementById('articlesContainer');
-      if (!container) return;
+      const containers = [
+        document.getElementById('articlesContainer'),
+        document.getElementById('homeArticlesContainer')
+      ].filter(Boolean);
+      if (containers.length === 0) return;
 
       if (newsArticles.length === 0) {
-        container.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-400">ยังไม่มีบทความหรือบันทึกการลงทุนในขณะนี้</div>`;
+        containers.forEach(c => {
+          c.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-400">ยังไม่มีบทความหรือบันทึกการลงทุนในขณะนี้</div>`;
+        });
         return;
       }
 
-      container.innerHTML = newsArticles.map(art => {
+      const cardsHTML = newsArticles.map(art => {
         const directImgUrl = formatDriveImageUrl(art.image_url) || './logo-gt7.jpg';
         const rawArticleUrl = (art.article_url || '').trim();
         const isInternalHash = rawArticleUrl.startsWith('#');
@@ -1219,6 +1245,10 @@
           </article>
         `;
       }).join('');
+
+      containers.forEach(c => {
+        c.innerHTML = cardsHTML;
+      });
     }
 
     // Step 2: Fetch Real-Time Stock Prices from Finnhub API
@@ -1648,17 +1678,20 @@
         `;
       }).join('');
 
-      // 4. Cost vs Market Value Tables (Both Home & Portfolio)
+      // 4. Cost vs Market Value Tables (Both Home & Portfolio - Stock Name Links to Investing.com)
       const costRowsHTML = holdings.map((h, idx) => {
         const totColor = h.totalPLTHB >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
+        const investingUrl = STOCK_INVESTING_URLS[h.symbol] || `https://th.investing.com/search/?q=${encodeURIComponent(h.symbol)}`;
         return `
           <tr class="hover:bg-slate-50/70 dark:hover:bg-navy-800/50 transition">
             <td class="py-3.5 px-6">
               <div class="flex items-center space-x-2.5">
                 ${renderSymbolAvatar(h.symbol, 'w-7 h-7', idx)}
                 <div>
-                  <span class="font-semibold text-navy-900 dark:text-white">${h.symbol}</span>
-                  <span class="text-slate-400 font-normal"> — ${h.name}</span>
+                  <a href="${investingUrl}" target="_blank" rel="noopener noreferrer" title="ดูกราฟและราคาหุ้น ${h.symbol} บน Investing.com" class="group inline-flex items-baseline hover:underline">
+                    <span class="font-semibold text-navy-900 dark:text-white group-hover:text-bronze-600 dark:group-hover:text-bronze-400 transition">${h.symbol}</span>
+                    <span class="text-slate-400 font-normal group-hover:text-slate-600 dark:group-hover:text-slate-300 transition">&nbsp;— ${h.name}</span>
+                  </a>
                 </div>
               </div>
             </td>
@@ -1674,19 +1707,24 @@
       document.getElementById('homeCostTableBody').innerHTML = costRowsHTML;
       document.getElementById('detailCostTableBody').innerHTML = costRowsHTML;
 
-      // 5. Investment Thesis Cards
+      // 5. Investment Thesis Cards (Both Home & Portfolio - First Line Stock Title Links to Investing.com)
       const thesisHTML = holdings.map((h, idx) => {
         const info = THESIS_MAP[h.symbol] || {
           sector: 'หลักทรัพย์ในพอร์ตการลงทุน (Core Portfolio)',
           thesis: `คัดเลือกเข้าพอร์ตตามนโยบายการลงทุนเน้นคุณค่า (Value Investing) และหลักการส่วนเผื่อเพื่อความปลอดภัย (Margin of Safety) โดยติดตามผลการดำเนินงานและกระแสเงินสดอย่างต่อเนื่อง`
         };
+        const investingUrl = STOCK_INVESTING_URLS[h.symbol] || `https://th.investing.com/search/?q=${encodeURIComponent(h.symbol)}`;
         return `
           <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 transition-colors">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div class="flex items-center space-x-3">
                 ${renderSymbolAvatar(h.symbol, 'w-10 h-10', idx)}
                 <div>
-                  <h4 class="font-bold text-navy-900 dark:text-white text-sm sm:text-base">${h.name} (${h.ticker})</h4>
+                  <h4 class="font-bold text-navy-900 dark:text-white text-sm sm:text-base">
+                    <a href="${investingUrl}" target="_blank" rel="noopener noreferrer" title="ดูกราฟและราคาหุ้น ${h.symbol} บน Investing.com" class="hover:text-bronze-600 dark:hover:text-bronze-400 hover:underline transition">
+                      ${h.name} (${h.ticker})
+                    </a>
+                  </h4>
                   <p class="text-xs text-slate-500 dark:text-slate-400">${info.sector}</p>
                 </div>
               </div>
