@@ -1168,19 +1168,19 @@
       }
 
       container.innerHTML = newsArticles.map(art => {
-        const directImgUrl = formatDriveImageUrl(art.image_url);
+        const directImgUrl = formatDriveImageUrl(art.image_url) || './logo-gt7.jpg';
         const hasUrl = Boolean(art.article_url);
 
-        const imageBlockHTML = directImgUrl
-          ? `<div class="mb-4 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-navy-800 aspect-video">
-               ${hasUrl
-                 ? `<a href="${art.article_url}" target="_blank" rel="noopener noreferrer" class="block w-full h-full">
-                      <img src="${directImgUrl}" alt="${art.title}" loading="lazy" onerror="this.parentElement.parentElement.style.display='none'" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
-                    </a>`
-                 : `<img src="${directImgUrl}" alt="${art.title}" loading="lazy" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover" />`
-               }
-             </div>`
-          : '';
+        const imageBlockHTML = `
+          <div class="mb-4 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-[#EAECEF] dark:bg-navy-800 aspect-video">
+            ${hasUrl
+              ? `<a href="${art.article_url}" target="_blank" rel="noopener noreferrer" class="block w-full h-full">
+                   <img src="${directImgUrl}" alt="${art.title}" loading="lazy" onerror="this.onerror=null;this.src='./logo-gt7.jpg';" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                 </a>`
+              : `<img src="${directImgUrl}" alt="${art.title}" loading="lazy" onerror="this.onerror=null;this.src='./logo-gt7.jpg';" class="w-full h-full object-cover" />`
+            }
+          </div>
+        `;
 
         const titleHTML = hasUrl
           ? `<a href="${art.article_url}" target="_blank" rel="noopener noreferrer" class="hover:text-bronze-600 dark:hover:text-bronze-400 transition">${art.title}</a>`
