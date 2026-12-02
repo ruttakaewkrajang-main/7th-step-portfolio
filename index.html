@@ -769,7 +769,7 @@
         title: 'ประกาศใช้นโยบายการลงทุน 7 ประการตามแนวทาง Value Investing',
         summary: 'กำหนดธรรมนูญการลงทุน 7 ข้อขององค์กรเพื่อเป็นกรอบวินัยในการคัดเลือกหุ้น ตราสารทางการเงิน และอนุพันธ์ เน้นย้ำการแยกแยะการลงทุนออกจากการเก็งกำไร และการปล่อยให้พลังดอกเบี้ยทบต้นทำงานอย่างยั่งยืน',
         image_url: '',
-        article_url: '',
+        article_url: '#policy',
         author: 'By Founder Gao T Chetd Project'
       }
     ];
@@ -1169,12 +1169,21 @@
 
       container.innerHTML = newsArticles.map(art => {
         const directImgUrl = formatDriveImageUrl(art.image_url) || './logo-gt7.jpg';
-        const hasUrl = Boolean(art.article_url);
+        const rawArticleUrl = (art.article_url || '').trim();
+        const isInternalHash = rawArticleUrl.startsWith('#');
+        const targetTab = isInternalHash ? rawArticleUrl.slice(1).toLowerCase() : '';
+        const validTabs = ['home', 'portfolio', 'policy', 'news', 'contact'];
+        const linkAttrs = isInternalHash
+          ? (validTabs.includes(targetTab)
+              ? `href="${rawArticleUrl}" onclick="event.preventDefault(); switchTab('${targetTab}');"`
+              : `href="${rawArticleUrl}"`)
+          : `href="${rawArticleUrl}" target="_blank" rel="noopener noreferrer"`;
+        const hasUrl = Boolean(rawArticleUrl);
 
         const imageBlockHTML = `
           <div class="mb-4 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-[#EAECEF] dark:bg-navy-800 aspect-video">
             ${hasUrl
-              ? `<a href="${art.article_url}" target="_blank" rel="noopener noreferrer" class="block w-full h-full">
+              ? `<a ${linkAttrs} class="block w-full h-full">
                    <img src="${directImgUrl}" alt="${art.title}" loading="lazy" onerror="this.onerror=null;this.src='./logo-gt7.jpg';" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
                  </a>`
               : `<img src="${directImgUrl}" alt="${art.title}" loading="lazy" onerror="this.onerror=null;this.src='./logo-gt7.jpg';" class="w-full h-full object-cover" />`
@@ -1183,13 +1192,13 @@
         `;
 
         const titleHTML = hasUrl
-          ? `<a href="${art.article_url}" target="_blank" rel="noopener noreferrer" class="hover:text-bronze-600 dark:hover:text-bronze-400 transition">${art.title}</a>`
+          ? `<a ${linkAttrs} class="hover:text-bronze-600 dark:hover:text-bronze-400 transition">${art.title}</a>`
           : art.title;
 
         const footerHTML = hasUrl
           ? `<div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
                <span class="text-slate-400">${art.author}</span>
-               <a href="${art.article_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center font-semibold text-navy-900 dark:text-bronze-400 hover:underline shrink-0">
+               <a ${linkAttrs} class="inline-flex items-center font-semibold text-navy-900 dark:text-bronze-400 hover:underline shrink-0">
                  อ่านเนื้อหาข่าวเต็ม →
                </a>
              </div>`
@@ -1857,8 +1866,11 @@
       });
     }
 
-    function switchTab(tabName) {
-      ['home', 'portfolio', 'policy', 'news', 'contact'].forEach(t => {
+    function switchTab(tabName, updateUrl = true) {
+      const validTabs = ['home', 'portfolio', 'policy', 'news', 'contact'];
+      if (!validTabs.includes(tabName)) tabName = 'home';
+
+      validTabs.forEach(t => {
         document.getElementById('section-' + t).classList.add('hidden');
         const navBtn = document.getElementById('nav-' + t);
         if (navBtn) navBtn.classList.remove('active');
@@ -1878,6 +1890,14 @@
         activeMobile.classList.remove('text-slate-600', 'dark:text-slate-300');
       }
 
+      if (updateUrl) {
+        const newHash = '#' + tabName;
+        if (window.location.hash !== newHash) {
+          history.pushState(null, '', newHash);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
       if (tabName === 'portfolio') {
         const sortedHoldings = [...portfolioState.holdings].sort((a, b) => b.allocationPct - a.allocationPct);
         detailDoughnutInstance = createDoughnutChart('detailAllocationChart', detailDoughnutInstance, sortedHoldings);
@@ -1886,6 +1906,18 @@
         renderNewsArticles();
       }
     }
+
+    function handleHashRouting() {
+      const hashTab = window.location.hash.replace('#', '').toLowerCase();
+      const validTabs = ['home', 'portfolio', 'policy', 'news', 'contact'];
+      if (validTabs.includes(hashTab)) {
+        switchTab(hashTab, false);
+      } else if (!hashTab) {
+        switchTab('home', false);
+      }
+    }
+
+    window.addEventListener('hashchange', handleHashRouting);
 
     function handleContactSubmit(e) {
       e.preventDefault();
@@ -1897,6 +1929,7 @@
       recalculateTotals();
       renderAllPortfolioUI();
       renderNewsArticles();
+      handleHashRouting();
       syncAllData(false);
 
       // ดึงราคาเรียลไทม์จาก Finnhub API ทุกๆ 15 วินาทีโดยไม่ต้องรีเฟรชหน้าเว็บ
