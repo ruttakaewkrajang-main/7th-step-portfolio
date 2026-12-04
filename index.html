@@ -698,7 +698,8 @@
 
     const STOCK_LOGOS = {
       'CHA': './logo-cha.png',
-      'GOOG': './logo-goog.png'
+      'GOOG': './logo-goog.png',
+      'NEM': 'data:image/png;base64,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'
     };
 
     const STOCK_INVESTING_URLS = {
@@ -863,9 +864,14 @@
     function renderSymbolAvatar(symbol, sizeClass = 'w-9 h-9', idx = 0) {
       const logoPath = STOCK_LOGOS[symbol];
       if (logoPath) {
+        const isFullBleed = symbol === 'NEM';
+        const wrapperStyle = isFullBleed
+          ? 'bg-[#102369] border border-slate-200/80 dark:border-slate-700 p-0'
+          : 'bg-white border border-slate-200 dark:border-slate-700 p-1';
+        const imgStyle = isFullBleed ? 'w-full h-full object-cover' : 'w-full h-full object-contain';
         return `
-          <div class="${sizeClass} rounded-xl bg-white border border-slate-200 dark:border-slate-700 flex items-center justify-center overflow-hidden p-1 shadow-xs shrink-0">
-            <img src="${logoPath}" alt="${symbol} Logo" class="w-full h-full object-contain" />
+          <div class="${sizeClass} rounded-xl ${wrapperStyle} flex items-center justify-center overflow-hidden shadow-xs shrink-0">
+            <img src="${logoPath}" alt="${symbol} Logo" class="${imgStyle}" />
           </div>
         `;
       }
