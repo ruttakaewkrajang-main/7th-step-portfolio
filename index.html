@@ -188,7 +188,7 @@
           </div>
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200/70 dark:border-slate-700/70">
             <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">จำนวนหลักทรัพย์ (Assets)</p>
-            <p id="cardAssetCount" class="text-lg font-bold text-navy-900 dark:text-white mt-1">2 หลักทรัพย์ (US)</p>
+            <p id="cardAssetCount" class="text-lg font-bold text-navy-900 dark:text-white mt-1">3 หลักทรัพย์ (US)</p>
           </div>
         </div>
       </div>
@@ -703,7 +703,8 @@
 
     const STOCK_INVESTING_URLS = {
       'CHA': 'https://th.investing.com/equities/chagee-holdings-ltd',
-      'GOOG': 'https://th.investing.com/equities/google-inc-c'
+      'GOOG': 'https://th.investing.com/equities/google-inc-c',
+      'NEM': 'https://th.investing.com/equities/newmont-mining'
     };
 
     const THESIS_MAP = {
@@ -714,6 +715,10 @@
       'CHA': {
         sector: 'กลุ่มสินค้าอุปโภคบริโภค & ค้าปลีกสมัยใหม่ (Consumer Brand)',
         thesis: 'ลงทุนในโมเดลธุรกิจแบรนด์เครื่องดื่มชาพรีเมียมสมัยใหม่ที่มีการขยายสาขาอย่างรวดเร็ว อัตรากำไรขั้นต้นสูง และการบริหารจัดการซัพพลายเชนที่มีประสิทธิภาพ สอดคล้องกับขอบเขตความรู้ความเข้าใจในธุรกิจค้าปลีกและแบรนด์'
+      },
+      'NEM': {
+        sector: 'กลุ่มเหมืองทองคำ & สินทรัพย์ปลอดภัย (Gold Mining & Safe Haven)',
+        thesis: 'เข้าซื้อเมื่อวันที่ 4 ธันวาคม 2569 เพื่อเป็นสินทรัพย์ปลอดภัย (Safe Haven) รองรับความไม่แน่นอนทางเทคโนโลยีจากความก้าวหน้าของควอนตัมคอมพิวเตอร์ ที่ส่งผลกระทบต่อความเชื่อมั่นในระบบความปลอดภัยรหัสผ่านและ Bitcoin โดยเลือกถือหุ้นเหมืองทองคำชั้นนำแทนกลุ่มความปลอดภัยทางไซเบอร์ (Cybersecurity) เพื่อหลีกเลี่ยงความเสี่ยงเฉพาะตัวหากบริษัทซอฟต์แวร์ถูกโจมตีทางไซเบอร์ และยังคงบริหารสภาพคล่องของพอร์ตได้อย่างมีประสิทธิภาพมากกว่าการถือครองทองคำแท่งโดยตรง'
       }
     };
 
@@ -751,7 +756,22 @@
           todayPLTHB: -25.43,
           totalPLTHB: 334.26,
           totalPLPct: 2.28,
-          allocationPct: 79.78
+          allocationPct: 66.47
+        },
+        {
+          ticker: 'NYSE:NEM',
+          symbol: 'NEM',
+          name: 'Newmont Corporation',
+          shares: 1,
+          avgCostUSD: 111.65,
+          priceUSD: 110.84,
+          dailyChangePct: 2.38,
+          costTotalTHB: 3792.75,
+          marketValueTHB: 3765.23,
+          todayPLTHB: 87.64,
+          totalPLTHB: -27.52,
+          totalPLPct: -0.73,
+          allocationPct: 16.68
         }
       ],
       summary: {
